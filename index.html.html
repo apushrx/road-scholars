@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>American History Road Scholars</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0F172A',
+              800: '#1E293B',
+            },
+            crimson: {
+              900: '#881337',
+              800: '#9F1239',
+              50: '#FFF1F2',
+            },
+            parchment: '#F8FAFC',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar for horizontal period pills on smaller screens */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Smooth modal transitions */
+    .modal-backdrop {
+      transition: opacity 0.2s ease-in-out;
+    }
+    .modal-panel {
+      transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-parchment text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Editorial Header -->
+  <header class="bg-navy-900 text-white border-b-4 border-crimson-900 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+        <!-- Title & Subtitle -->
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-crimson-900/90 text-rose-100 text-xs font-semibold uppercase tracking-wider mb-3 border border-rose-700/50">
+            <span>C-SPAN Booknotes Archive (1989–2004)</span>
+            <span>•</span>
+            <span>AP U.S. History CED</span>
+          </div>
+          <h1 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white">
+            American History Road Scholars
+          </h1>
+          <p class="mt-2 text-slate-300 text-sm sm:text-base leading-relaxed">
+            100 Curated C-SPAN <em>Booknotes</em> Interviews (1989–2004) Aligned to the AP U.S. History CED
+          </p>
+          <!-- Creator Links (Header) -->
+          <nav aria-label="Creator links" class="mt-3.5 flex flex-wrap items-center gap-2 text-xs font-medium">
+            <a href="https://apushrx.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white border border-slate-600/80 transition">
+              <span>apushrx.com</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://x.com/apushrx" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+              <span>X: @apushrx</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://www.youtube.com/@apushrx" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+              <span>YouTube: @apushrx</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="https://substack.com/@apushrx" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+              <span>Substack: @apushrx</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </nav>
+        </div>
+
+        <!-- Quick Summary Stats -->
+        <div class="grid grid-cols-4 gap-2 sm:gap-3 shrink-0">
+          <div class="bg-slate-800/90 border border-slate-700 rounded-xl px-3 py-2.5 text-center">
+            <div class="text-lg sm:text-2xl font-bold text-white">100</div>
+            <div class="text-[11px] sm:text-xs font-medium text-slate-300 uppercase tracking-wide">Total</div>
+          </div>
+          <div class="bg-slate-800/90 border border-emerald-700/50 rounded-xl px-3 py-2.5 text-center">
+            <div class="text-lg sm:text-2xl font-bold text-emerald-400">86</div>
+            <div class="text-[11px] sm:text-xs font-medium text-emerald-200 uppercase tracking-wide">Core</div>
+          </div>
+          <div class="bg-slate-800/90 border border-amber-700/50 rounded-xl px-3 py-2.5 text-center">
+            <div class="text-lg sm:text-2xl font-bold text-amber-400">10</div>
+            <div class="text-[11px] sm:text-xs font-medium text-amber-200 uppercase tracking-wide">Bridge</div>
+          </div>
+          <div class="bg-slate-800/90 border border-rose-700/50 rounded-xl px-3 py-2.5 text-center">
+            <div class="text-lg sm:text-2xl font-bold text-rose-400">4</div>
+            <div class="text-[11px] sm:text-xs font-medium text-rose-200 uppercase tracking-wide">Excerpt</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Disclaimer Banner -->
+      <div class="mt-5 bg-slate-800/70 border border-slate-700/90 rounded-xl px-4 py-2.5 flex items-start sm:items-center gap-2.5 text-xs sm:text-sm text-slate-300">
+        <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5 sm:mt-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <p>
+          <strong class="text-white font-semibold">Curriculum Note:</strong> CED topic assignments are educator recommendations, not official College Board endorsements. Length (~60 min) reflects the scheduled <em>Booknotes</em> broadcast format.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Control Bar: Role Toggle & Search/Sort -->
+  <section class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 space-y-4">
+      
+      <!-- Top Row: Role Mode Toggle & Saved List Controls -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Role Toggle -->
+        <div class="inline-flex p-1 bg-slate-100 rounded-xl border border-slate-200 self-start" role="group" aria-label="Select Pedagogical View">
+          <button
+            id="btnModeTeacher"
+            type="button"
+            onclick="setRoleMode('teacher')"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 bg-navy-900 text-white shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <span>Teacher Pacing &amp; Planning</span>
+          </button>
+          <button
+            id="btnModeStudent"
+            type="button"
+            onclick="setRoleMode('student')"
+            class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+            </svg>
+            <span>Student Exam Review</span>
+          </button>
+        </div>
+
+        <!-- Bookmark Filter & Export Actions -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="btnSavedOnly"
+            type="button"
+            onclick="toggleSavedOnly()"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition flex items-center gap-2"
+          >
+            <svg id="iconSavedOnly" class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+            </svg>
+            <span>Saved List (<span id="savedCountBadge">0</span>)</span>
+          </button>
+
+          <button
+            id="btnExportSaved"
+            type="button"
+            onclick="copySavedStudyList()"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-crimson-900/20 bg-crimson-50 text-crimson-900 hover:bg-rose-100 transition flex items-center gap-1.5"
+            title="Copy your bookmarked syllabus or review list to clipboard"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            <span>Copy Study/Syllabus List</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Second Row: Search, Best Use Filter Chips, & Sort -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+        <!-- Search Input -->
+        <div class="lg:col-span-5 relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search book title, author, CED topic (e.g., 8.10, 3.8), or theme..."
+            oninput="handleFilterChange()"
+            class="w-full pl-10 pr-9 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-crimson-900 focus:border-crimson-900 transition"
+          />
+          <button
+            id="btnClearSearch"
+            type="button"
+            onclick="clearSearch()"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+            aria-label="Clear search"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Best Use Filter Chips -->
+        <div class="lg:col-span-4 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by Best Use">
+          <button
+            type="button"
+            data-use="All"
+            onclick="setBestUse('All')"
+            class="use-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-navy-900 text-white border-navy-900"
+          >
+            All (100)
+          </button>
+          <button
+            type="button"
+            data-use="Core"
+            onclick="setBestUse('Core')"
+            title="Direct alignment with a specific APUSH period and its primary historical developments"
+            class="use-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100"
+          >
+            Core (86)
+          </button>
+          <button
+            type="button"
+            data-use="Bridge"
+            onclick="setBestUse('Bridge')"
+            title="Cross-period resource connecting themes or developments across multiple APUSH eras"
+            class="use-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100"
+          >
+            Bridge (10)
+          </button>
+          <button
+            type="button"
+            data-use="Excerpt"
+            onclick="setBestUse('Excerpt')"
+            title="Targeted segment ideal for early periods where dedicated full-length broadcasts are scarce"
+            class="use-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100"
+          >
+            Excerpt (4)
+          </button>
+        </div>
+
+        <!-- Sort Dropdown -->
+        <div class="lg:col-span-3 flex items-center justify-end gap-2">
+          <label for="sortSelect" class="text-xs font-medium text-slate-500 whitespace-nowrap">Sort by:</label>
+          <select
+            id="sortSelect"
+            onchange="handleFilterChange()"
+            class="w-full sm:w-auto text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-crimson-900"
+          >
+            <option value="chronological">APUSH Period Order (1–9)</option>
+            <option value="air_asc">Air Date (Oldest 1989 → 2004)</option>
+            <option value="air_desc">Air Date (Newest 2004 → 1989)</option>
+            <option value="author_asc">Author / Editor (A–Z)</option>
+            <option value="title_asc">Book Title (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Third Row: Period Navigation Pills -->
+      <div class="pt-1 border-t border-slate-100">
+        <div id="periodTabsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Main Content Area -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full">
+
+    <!-- Legend / Best Use Helper Strip -->
+    <div class="mb-5 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs text-slate-600">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <span class="font-semibold text-slate-800 uppercase tracking-wider text-[11px]">Instructional Tags:</span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+          <strong>Core:</strong> Direct unit alignment
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          <strong>Bridge:</strong> Connects themes across periods (CCOT)
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-600"></span>
+          <strong>Excerpt:</strong> Targeted segment (ideal bell-ringer)
+        </span>
+      </div>
+      <div class="text-slate-500 font-medium">
+        Showing <span id="visibleCount" class="font-bold text-slate-900">100</span> of 100 interviews
+      </div>
+    </div>
+
+    <!-- Period Overview Banner (Visible when a specific Period 1–9 is selected) -->
+    <div id="periodBanner" class="hidden mb-6 bg-white border-l-4 border-crimson-900 border-y border-r border-slate-200 rounded-2xl p-5 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="bannerPeriodTitle" class="font-serif text-xl font-bold text-navy-900">Period 1</span>
+            <span id="bannerPeriodDates" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-crimson-50 text-crimson-900 border border-rose-200">1491–1607</span>
+          </div>
+          <p id="bannerPeriodFocus" class="mt-1 text-sm font-semibold text-slate-700"></p>
+          <p id="bannerPeriodNotes" class="mt-1.5 text-sm text-slate-600 leading-relaxed"></p>
+        </div>
+        <div id="bannerRoleCallout" class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 md:max-w-sm shrink-0 text-xs text-slate-700 leading-relaxed">
+          <!-- Populated dynamically based on Teacher vs Student mode -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden bg-white border border-slate-200 rounded-2xl p-12 text-center shadow-sm">
+      <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-slate-900">No matching interviews found</h3>
+      <p class="mt-1 text-sm text-slate-500 max-w-md mx-auto">
+        Try clearing your search term, switching back to "All Periods", or turning off the "Saved List" filter.
+      </p>
+      <button
+        type="button"
+        onclick="resetAllFilters()"
+        class="mt-4 px-4 py-2 rounded-xl bg-navy-900 text-white text-sm font-medium hover:bg-slate-800 transition"
+      >
+        Reset All Filters
+      </button>
+    </div>
+
+    <!-- Interview Cards Grid -->
+    <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <!-- Cards injected via JavaScript -->
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-4 text-xs text-slate-500">
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div>
+          <strong class="text-slate-700">American History Road Scholars</strong> • Curated from C-SPAN's original <em>Booknotes</em> series (1989–2004).
+        </div>
+        <nav aria-label="Creator channels" class="flex flex-wrap items-center gap-x-4 gap-y-2 font-medium text-slate-700">
+          <a href="https://apushrx.com" target="_blank" rel="noopener noreferrer" class="hover:text-crimson-900 underline underline-offset-4">apushrx.com</a>
+          <a href="https://x.com/apushrx" target="_blank" rel="noopener noreferrer" class="hover:text-crimson-900 underline underline-offset-4">X: @apushrx</a>
+          <a href="https://www.youtube.com/@apushrx" target="_blank" rel="noopener noreferrer" class="hover:text-crimson-900 underline underline-offset-4">YouTube: @apushrx</a>
+          <a href="https://substack.com/@apushrx" target="_blank" rel="noopener noreferrer" class="hover:text-crimson-900 underline underline-offset-4">Substack: @apushrx</a>
+        </nav>
+      </div>
+      <div class="text-slate-500">
+        CED topic assignments are educator recommendations, not official College Board endorsements.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Study & Lesson Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden" aria-labelledby="modalTitle" role="dialog" aria-modal="true">
+    <!-- Backdrop -->
+    <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs modal-backdrop" onclick="closeModal()"></div>
+
+    <!-- Modal Dialog -->
+    <div class="fixed inset-0 z-10 overflow-y-auto p-4 sm:p-6 flex items-center justify-center">
+      <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden modal-panel my-auto">
+        <!-- Modal Top Header -->
+        <div class="bg-navy-900 text-white px-6 py-5 flex items-start justify-between gap-4 border-b-4 border-crimson-900">
+          <div>
+            <div id="modalBadges" class="flex flex-wrap items-center gap-2 mb-2"></div>
+            <h2 id="modalTitle" class="font-serif text-lg sm:text-xl font-bold leading-snug text-white"></h2>
+            <p id="modalAuthor" class="mt-1 text-sm text-slate-300"></p>
+          </div>
+          <button
+            type="button"
+            onclick="closeModal()"
+            class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition shrink-0"
+            aria-label="Close modal"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+          <!-- Metadata Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs">
+            <div>
+              <span class="text-slate-500 block">APUSH Period</span>
+              <span id="modalPeriod" class="font-bold text-slate-900 mt-0.5 block"></span>
+            </div>
+            <div>
+              <span class="text-slate-500 block">CED Topics</span>
+              <span id="modalCedTopics" class="font-bold text-crimson-900 mt-0.5 block"></span>
+            </div>
+            <div>
+              <span class="text-slate-500 block">First Aired</span>
+              <span id="modalFirstAired" class="font-bold text-slate-900 mt-0.5 block"></span>
+            </div>
+            <div>
+              <span class="text-slate-500 block">Broadcast Format</span>
+              <span id="modalLength" class="font-bold text-slate-900 mt-0.5 block"></span>
+            </div>
+          </div>
+
+          <!-- Historical & Curriculum Connection -->
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Historical &amp; Curriculum Connection</h3>
+            <p id="modalConnection" class="text-sm text-slate-800 leading-relaxed bg-parchment border border-slate-200 rounded-xl p-3.5"></p>
+          </div>
+
+          <!-- Teacher Pacing Strategy -->
+          <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-900 mb-1.5 flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+              Teacher Pacing &amp; Classroom Deployment
+            </h3>
+            <p id="modalTeacherTip" class="text-sm text-emerald-950 leading-relaxed"></p>
+          </div>
+
+          <!-- Student APUSH Inquiry & SAQ/LEQ Prompts -->
+          <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+                Grounded APUSH Inquiry &amp; SAQ Prompts
+              </h3>
+              <span id="modalSkillTag" class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-200/70 text-amber-950"></span>
+            </div>
+            <ul id="modalPromptsList" class="space-y-2 text-sm text-amber-950 list-disc pl-5"></ul>
+          </div>
+        </div>
+
+        <!-- Modal Footer Actions -->
+        <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <button
+              id="modalBookmarkBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center justify-center gap-1.5"
+            >
+              <!-- Populated dynamically -->
+            </button>
+            <button
+              id="modalCopyBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition flex items-center justify-center gap-1.5"
+            >
+              <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+              <span>Copy Citation &amp; Lesson Link</span>
+            </button>
+          </div>
+
+          <a
+            id="modalCspanLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2.5 rounded-xl bg-crimson-900 hover:bg-crimson-800 text-white text-xs sm:text-sm font-semibold text-center transition shadow-sm flex items-center justify-center gap-1.5"
+          >
+            <span>Watch &amp; Read Transcript on C-SPAN</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification (replaces alert()) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-navy-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-2.5 text-sm font-medium">
+      <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toastMessage">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- Embedded Dataset & Application Logic -->
+  <script>
+    // Complete 100-Interview Dataset and 9 Period Overviews
+    const APUSH_DATA = {
+      "periods": {
+        "Period 1": {"ced_dates": "1491–1607", "focus": "Contact, exploration and conquest", "teaching_notes": "Excerpt-based options: the archive has few dedicated early-period interviews."},
+        "Period 2": {"ced_dates": "1607–1754", "focus": "Colonial societies and transatlantic trade", "teaching_notes": "Atlantic slavery, colonial women and society; Franklin extends into Period 3."},
+        "Period 3": {"ced_dates": "1754–1800", "focus": "American Revolution and founding", "teaching_notes": "Revolution, Constitution, ratification and the new republic."},
+        "Period 4": {"ced_dates": "1800–1848", "focus": "Early republic, democracy and reform", "teaching_notes": "Jefferson, Jackson, market revolution, abolition and women’s rights."},
+        "Period 5": {"ced_dates": "1844–1877", "focus": "Expansion, Civil War and Reconstruction", "teaching_notes": "Manifest Destiny, sectional tensions, war and Reconstruction."},
+        "Period 6": {"ced_dates": "1865–1898", "focus": "Industrialization and the Gilded Age", "teaching_notes": "Railroads, corporate power, technology, labor and Jim Crow."},
+        "Period 7": {"ced_dates": "1890–1945", "focus": "Imperialism, Progressivism and world wars", "teaching_notes": "U.S. expansion, reform, 1920s, Depression and WWII."},
+        "Period 8": {"ced_dates": "1945–1980", "focus": "Cold War and modern America", "teaching_notes": "Postwar society, civil rights, Vietnam, energy and political change."},
+        "Period 9": {"ced_dates": "1980–Present", "focus": "Conservatism and contemporary America", "teaching_notes": "Reagan, Cold War’s end, globalization, immigration and security through 2004."}
+      },
+      "interviews": [
+        {"id":1,"period":"Period 1","ced_dates":"1491–1607","period_focus":"Contact, exploration and conquest","book_title":"Playing God: Seven Fateful Moments When Great Men Met to Change the World","author":"Charles L. Mee, Jr.","year_aired":1993,"first_aired":"1993-11-07","length_min":60,"ced_topics":"1.4, 1.6","content_connection":"Cortés and Moctezuma segment; Indigenous alliances and Spanish conquest","best_use":"Excerpt","archive_url":"https://booknotes.c-span.org/Watch/52150-1"},
+        {"id":2,"period":"Period 1","ced_dates":"1491–1607","period_focus":"Contact, exploration and conquest","book_title":"A People's History of the United States, 1492-Present","author":"Howard Zinn","year_aired":2000,"first_aired":"2000-03-12","length_min":60,"ced_topics":"1.3, 1.4, 1.6","content_connection":"Columbus segment; conquest and Indigenous perspectives","best_use":"Excerpt","archive_url":"https://booknotes.c-span.org/Watch/155006-1"},
+        {"id":3,"period":"Period 1","ced_dates":"1491–1607","period_focus":"Contact, exploration and conquest","book_title":"Lies My Teacher Told Me: Everything Your American History Textbook Got Wrong","author":"James W. Loewen","year_aired":1995,"first_aired":"1995-03-26","length_min":60,"ced_topics":"1.3, 1.6","content_connection":"Columbus in textbooks; contrasting historical interpretations","best_use":"Excerpt","archive_url":"https://booknotes.c-span.org/Watch/63448-1"},
+        {"id":4,"period":"Period 2","ced_dates":"1607–1754","period_focus":"Colonial societies and transatlantic trade","book_title":"The Wreck of the Henrietta Marie: An African-American's Spiritual Journey to Uncover a Sunken Slave Ship's Past","author":"Michael Cottman","year_aired":1999,"first_aired":"1999-07-18","length_min":60,"ced_topics":"2.4, 2.6","content_connection":"Atlantic slave trade, Middle Passage and enslaved labor","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/125373-1"},
+        {"id":5,"period":"Period 2","ced_dates":"1607–1754","period_focus":"Colonial societies and transatlantic trade","book_title":"Franklin: The Essential Founding Father","author":"James Srodes","year_aired":2002,"first_aired":"2002-05-19","length_min":60,"ced_topics":"2.4, 2.7","content_connection":"Franklin's early life, colonial commerce and slavery; also Period 3","best_use":"Bridge","archive_url":"https://booknotes.c-span.org/Watch/170126-1"},
+        {"id":6,"period":"Period 2","ced_dates":"1607–1754","period_focus":"Colonial societies and transatlantic trade","book_title":"America’s Women: 400 Years of Dolls, Drudges, Helpmates and Heroines","author":"Gail Collins","year_aired":2003,"first_aired":"2003-12-14","length_min":60,"ced_topics":"2.3, 2.7","content_connection":"Colonial women and family life; Mayflower and settlement excerpts","best_use":"Excerpt","archive_url":"https://booknotes.c-span.org/Watch/179038-1"},
+        {"id":7,"period":"Period 3","ced_dates":"1754–1800","period_focus":"American Revolution and founding","book_title":"The American Revolution: A History","author":"Gordon S. Wood","year_aired":2002,"first_aired":"2002-04-21","length_min":60,"ced_topics":"3.3–3.6","content_connection":"Causes, course and social consequences of the Revolution","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/168964-1"},
+        {"id":8,"period":"Period 3","ced_dates":"1754–1800","period_focus":"American Revolution and founding","book_title":"American Scripture: Making the Declaration of Independence","author":"Pauline Maier","year_aired":1997,"first_aired":"1997-08-17","length_min":60,"ced_topics":"3.3, 3.4","content_connection":"Debate over independence and the Declaration","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/87476-1"},
+        {"id":9,"period":"Period 3","ced_dates":"1754–1800","period_focus":"American Revolution and founding","book_title":"The Shoemaker and the Tea Party: Memory and the American Revolution","author":"Alfred F. Young","year_aired":1999,"first_aired":"1999-11-21","length_min":60,"ced_topics":"3.3, 3.5","content_connection":"Boston Tea Party and popular participation","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/153825-1"},
+        {"id":10,"period":"Period 3","ced_dates":"1754–1800","period_focus":"American Revolution and founding","book_title":"Paul Revere's Ride","author":"David Hackett Fischer","year_aired":1994,"first_aired":"1994-07-17","length_min":60,"ced_topics":"3.5","content_connection":"Mobilization and the opening of the Revolution","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/58074-1"},
+        {"id":11,"period":"Period 3","ced_dates":"1754–1800","period_focus":"American Revolution and founding","book_title":"Original Meanings: Politics and Ideas in the Making of the Constitution","author":"Jack N. Rakove","year_aired":1997,"first_aired":"1997-07-06","length_min":60,"ced_topics":"3.8, 3.9","content_connection":"Constitutional Convention and meaning of the Constitution","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/84989-1"},
+        {"id":12,"period":"Period 3","ced_dates":"1754–1800","period_focus":"American Revolution and founding","book_title":"The Business of May Next: James Madison and the Founding","author":"William Lee Miller","year_aired":1992,"first_aired":"1992-06-14","length_min":60,"ced_topics":"3.8, 3.9","content_connection":"Madison and constitutional design","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/26572-1"},
+        {"id":13,"period":"Period 3","ced_dates":"1754–1800","period_focus":"American Revolution and founding","book_title":"Patriarch: George Washington and the New American Nation","author":"Richard Norton Smith","year_aired":1993,"first_aired":"1993-02-21","length_min":60,"ced_topics":"3.9, 3.10","content_connection":"Washington administration and precedents","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/38239-1"},
+        {"id":14,"period":"Period 3","ced_dates":"1754–1800","period_focus":"American Revolution and founding","book_title":"The Federalist Papers","author":"Alexander Hamilton, James Madison and John Jay; Robert Scigliano (ed. / guest)","year_aired":2001,"first_aired":"2001-01-21","length_min":60,"ced_topics":"3.8, 3.9","content_connection":"Ratification debates and the Federalist Papers; interview with the editor","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/161212-1"},
+        {"id":15,"period":"Period 3","ced_dates":"1754–1800","period_focus":"American Revolution and founding","book_title":"To Begin the World Anew: The Genius and Ambiguities of the American Founders","author":"Bernard Bailyn","year_aired":2003,"first_aired":"2003-03-23","length_min":60,"ced_topics":"3.4, 3.6, 3.8","content_connection":"Revolutionary ideas and tensions in the founding","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/174896-1"},
+        {"id":16,"period":"Period 3","ced_dates":"1754–1800","period_focus":"American Revolution and founding","book_title":"Thomas Jefferson and Sally Hemings: An American Controversy","author":"Annette Gordon-Reed","year_aired":1999,"first_aired":"1999-02-21","length_min":60,"ced_topics":"3.6, 3.12","content_connection":"Slavery, race and the contradiction of revolutionary liberty","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/119003-1"},
+        {"id":17,"period":"Period 4","ced_dates":"1800–1848","period_focus":"Early republic, democracy and reform","book_title":"Adams vs. Jefferson: The Tumultuous Election of 1800","author":"John Ferling","year_aired":2004,"first_aired":"2004-10-03","length_min":60,"ced_topics":"4.2","content_connection":"Election of 1800 and emergence of party competition","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/183137-1"},
+        {"id":18,"period":"Period 4","ced_dates":"1800–1848","period_focus":"Early republic, democracy and reform","book_title":"A Wilderness So Immense: The Louisiana Purchase and the Destiny of America","author":"Jon Kukla","year_aired":2003,"first_aired":"2003-07-06","length_min":60,"ced_topics":"4.2, 4.4","content_connection":"Louisiana Purchase and continental expansion","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/176834-1"},
+        {"id":19,"period":"Period 4","ced_dates":"1800–1848","period_focus":"Early republic, democracy and reform","book_title":"John Marshall and the Heroic Age of the Supreme Court","author":"R. Kent Newmyer","year_aired":2002,"first_aired":"2002-02-24","length_min":60,"ced_topics":"4.2, 4.8","content_connection":"Judicial review and federal authority in the early republic","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/167904-1"},
+        {"id":20,"period":"Period 4","ced_dates":"1800–1848","period_focus":"Early republic, democracy and reform","book_title":"Henry Clay: Statesman for the Union","author":"Robert V. Remini","year_aired":1992,"first_aired":"1992-05-05","length_min":60,"ced_topics":"4.3, 4.8","content_connection":"American System, sectionalism and congressional compromise","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/25368-1"},
+        {"id":21,"period":"Period 4","ced_dates":"1800–1848","period_focus":"Early republic, democracy and reform","book_title":"The Petticoat Affair: Manners, Mutiny and Sex in Andrew Jackson's White House","author":"John F. Marszalek","year_aired":1998,"first_aired":"1998-03-08","length_min":60,"ced_topics":"4.7, 4.8","content_connection":"Jacksonian politics, gender and presidential authority","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/99247-1"},
+        {"id":22,"period":"Period 4","ced_dates":"1800–1848","period_focus":"Early republic, democracy and reform","book_title":"Inheriting the Revolution: The First Generation of Americans","author":"Joyce Appleby","year_aired":2000,"first_aired":"2000-06-18","length_min":60,"ced_topics":"4.6, 4.7","content_connection":"Social and political change among the first post-revolutionary generation","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/157235-1"},
+        {"id":23,"period":"Period 4","ced_dates":"1800–1848","period_focus":"Early republic, democracy and reform","book_title":"Lightning Man: The Accursed Life of Samuel F.B. Morse","author":"Kenneth Silverman","year_aired":2004,"first_aired":"2004-02-22","length_min":60,"ced_topics":"4.5","content_connection":"Telegraph and technological change in the market revolution","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/179914-1"},
+        {"id":24,"period":"Period 4","ced_dates":"1800–1848","period_focus":"Early republic, democracy and reform","book_title":"Emerson: The Mind on Fire","author":"Robert D. Richardson, Jr.","year_aired":1995,"first_aired":"1995-08-13","length_min":60,"ced_topics":"4.9, 4.11","content_connection":"Transcendentalism and reform-era intellectual culture","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/66144-1"},
+        {"id":25,"period":"Period 4","ced_dates":"1800–1848","period_focus":"Early republic, democracy and reform","book_title":"Sojourner Truth: A Life, A Symbol","author":"Nell Irvin Painter","year_aired":1996,"first_aired":"1996-12-08","length_min":60,"ced_topics":"4.11, 4.12","content_connection":"Abolition and women's rights activism","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/77043-1"},
+        {"id":26,"period":"Period 4","ced_dates":"1800–1848","period_focus":"Early republic, democracy and reform","book_title":"Failure Is Impossible: Susan B. Anthony in Her Own Words","author":"Lynn Sherr","year_aired":1995,"first_aired":"1995-03-05","length_min":60,"ced_topics":"4.11, 7.4","content_connection":"Women's rights and suffrage organizing; stronger later-period connection","best_use":"Bridge","archive_url":"https://booknotes.c-span.org/Watch/63336-1"},
+        {"id":27,"period":"Period 4","ced_dates":"1800–1848","period_focus":"Early republic, democracy and reform","book_title":"John Quincy Adams: A Public Life, A Private Life","author":"Paul C. Nagel","year_aired":1998,"first_aired":"1998-01-04","length_min":60,"ced_topics":"4.4, 4.7, 4.11","content_connection":"Diplomacy, presidency and resistance to the congressional gag rule","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/94696-1"},
+        {"id":28,"period":"Period 4","ced_dates":"1800–1848","period_focus":"Early republic, democracy and reform","book_title":"Sea of Glory: America's Voyage of Discovery, the U.S. Exploring Expedition, 1838–1842","author":"Nathaniel Philbrick","year_aired":2004,"first_aired":"2004-01-25","length_min":60,"ced_topics":"4.4","content_connection":"U.S. Exploring Expedition and expanding American interests in the Pacific","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/179909-1"},
+        {"id":29,"period":"Period 5","ced_dates":"1844–1877","period_focus":"Expansion, Civil War and Reconstruction","book_title":"James K. Polk","author":"John Seigenthaler","year_aired":2004,"first_aired":"2004-01-18","length_min":60,"ced_topics":"5.2, 5.3","content_connection":"Polk, territorial expansion and Mexican-American War","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/179318-1"},
+        {"id":30,"period":"Period 5","ced_dates":"1844–1877","period_focus":"Expansion, Civil War and Reconstruction","book_title":"Sword of San Jacinto: A Life of Sam Houston","author":"Marshall DeBruhl","year_aired":1993,"first_aired":"1993-05-02","length_min":60,"ced_topics":"5.2","content_connection":"Texas independence and annexation background; also Period 4","best_use":"Bridge","archive_url":"https://booknotes.c-span.org/Watch/40390-1"},
+        {"id":31,"period":"Period 5","ced_dates":"1844–1877","period_focus":"Expansion, Civil War and Reconstruction","book_title":"The Approaching Fury: Voices of the Storm, 1820-1861","author":"Stephen B. Oates","year_aired":1997,"first_aired":"1997-04-27","length_min":60,"ced_topics":"5.4–5.7","content_connection":"Sectional conflict, failed compromise and secession","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/80568-1"},
+        {"id":32,"period":"Period 5","ced_dates":"1844–1877","period_focus":"Expansion, Civil War and Reconstruction","book_title":"The Lincoln-Douglas Debates: The First Complete, Unexpurgated Text","author":"Harold Holzer (ed.)","year_aired":1993,"first_aired":"1993-08-22","length_min":60,"ced_topics":"5.6, 5.7","content_connection":"Lincoln-Douglas debates and slavery's expansion","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/49145-1"},
+        {"id":33,"period":"Period 5","ced_dates":"1844–1877","period_focus":"Expansion, Civil War and Reconstruction","book_title":"What They Fought For, 1861-1865","author":"James M. McPherson","year_aired":1994,"first_aired":"1994-05-22","length_min":60,"ced_topics":"5.8","content_connection":"Motivations on both sides of the Civil War","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/55946-1"},
+        {"id":34,"period":"Period 5","ced_dates":"1844–1877","period_focus":"Expansion, Civil War and Reconstruction","book_title":"Mothers of Invention: Women of the Slaveholding South in the American Civil War","author":"Drew Gilpin Faust","year_aired":1996,"first_aired":"1996-09-01","length_min":60,"ced_topics":"5.8, 5.9","content_connection":"Civil War and gender roles in the slaveholding South","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/73706-1"},
+        {"id":35,"period":"Period 5","ced_dates":"1844–1877","period_focus":"Expansion, Civil War and Reconstruction","book_title":"Abraham Lincoln: Redeemer President","author":"Allen C. Guelzo","year_aired":2000,"first_aired":"2000-04-16","length_min":60,"ced_topics":"5.7, 5.9","content_connection":"Lincoln, union and emancipation","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/155602-1"},
+        {"id":36,"period":"Period 5","ced_dates":"1844–1877","period_focus":"Expansion, Civil War and Reconstruction","book_title":"April 1865: The Month That Saved America","author":"Jay Winik","year_aired":2001,"first_aired":"2001-07-29","length_min":60,"ced_topics":"5.8, 5.10","content_connection":"War's conclusion and the transition to Reconstruction","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/164644-1"},
+        {"id":37,"period":"Period 5","ced_dates":"1844–1877","period_focus":"Expansion, Civil War and Reconstruction","book_title":"Fraud of the Century: Rutherford B. Hayes, Samuel Tilden, and the Stolen Election of 1876","author":"Roy Morris, Jr.","year_aired":2003,"first_aired":"2003-04-06","length_min":60,"ced_topics":"5.11","content_connection":"Contested election of 1876 and end of Reconstruction","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/162636-1"},
+        {"id":38,"period":"Period 5","ced_dates":"1844–1877","period_focus":"Expansion, Civil War and Reconstruction","book_title":"Rutherford B. Hayes: Warrior & President","author":"Ari Hoogenboom","year_aired":1995,"first_aired":"1995-07-02","length_min":60,"ced_topics":"5.10, 5.11","content_connection":"Hayes, contested election and Reconstruction's retreat","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/64862-1"},
+        {"id":39,"period":"Period 5","ced_dates":"1844–1877","period_focus":"Expansion, Civil War and Reconstruction","book_title":"The Story of American Freedom","author":"Eric Foner","year_aired":1998,"first_aired":"1998-11-15","length_min":60,"ced_topics":"5.9, 5.10, 5.11","content_connection":"Changing meanings of freedom and citizenship; emancipation and Reconstruction","best_use":"Bridge","archive_url":"https://booknotes.c-span.org/Watch/113124-1/Eric-Foner"},
+        {"id":40,"period":"Period 5","ced_dates":"1844–1877","period_focus":"Expansion, Civil War and Reconstruction","book_title":"The Great Shame and the Triumph of the Irish in the English-Speaking World (Part 2)","author":"Thomas Keneally","year_aired":2000,"first_aired":"2000-01-09","length_min":60,"ced_topics":"5.5, 5.8","content_connection":"Irish immigration and divided Irish American loyalties in the Civil War","best_use":"Bridge","archive_url":"https://booknotes.c-span.org/Watch/154122-1"},
+        {"id":41,"period":"Period 6","ced_dates":"1865–1898","period_focus":"Industrialization and the Gilded Age","book_title":"Empire Express: Building the First Transcontinental Railroad","author":"David Haward Bain","year_aired":2000,"first_aired":"2000-03-05","length_min":60,"ced_topics":"6.2, 6.5, 6.8","content_connection":"Transcontinental railroad, development of the West and Chinese labor","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/155004-1"},
+        {"id":42,"period":"Period 6","ced_dates":"1865–1898","period_focus":"Industrialization and the Gilded Age","book_title":"Touched by Fire: The Life, Death, and Mythic Afterlife of George Armstrong Custer","author":"Louise Barnett","year_aired":1996,"first_aired":"1996-10-13","length_min":60,"ced_topics":"6.3","content_connection":"Western expansion and conflict with Native nations","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/74506-1"},
+        {"id":43,"period":"Period 6","ced_dates":"1865–1898","period_focus":"Industrialization and the Gilded Age","book_title":"W. E. B. Du Bois: Biography of a Race, 1868–1919","author":"David Levering Lewis","year_aired":1994,"first_aired":"1994-01-02","length_min":60,"ced_topics":"6.4, 6.11","content_connection":"Du Bois, racial discrimination and Black reform; also Period 7","best_use":"Bridge","archive_url":"https://booknotes.c-span.org/Watch/53447-1"},
+        {"id":44,"period":"Period 6","ced_dates":"1865–1898","period_focus":"Industrialization and the Gilded Age","book_title":"To Keep the Waters Troubled: The Life of Ida B. Wells","author":"Linda McMurry","year_aired":1999,"first_aired":"1999-09-26","length_min":60,"ced_topics":"6.4, 6.11","content_connection":"Ida B. Wells's anti-lynching activism and Jim Crow","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/152229-1"},
+        {"id":45,"period":"Period 6","ced_dates":"1865–1898","period_focus":"Industrialization and the Gilded Age","book_title":"Empires of Light: Edison, Tesla, Westinghouse, and the Race to Electrify the World","author":"Jill Jonnes","year_aired":2003,"first_aired":"2003-10-26","length_min":60,"ced_topics":"6.5, 6.6","content_connection":"Electrification, innovation and corporate competition","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/178806-1"},
+        {"id":46,"period":"Period 6","ced_dates":"1865–1898","period_focus":"Industrialization and the Gilded Age","book_title":"Titan: The Life of John D. Rockefeller, Sr.","author":"Ron Chernow","year_aired":1998,"first_aired":"1998-06-21","length_min":60,"ced_topics":"6.6, 6.12","content_connection":"Standard Oil, consolidation and antitrust debates","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/105430-1"},
+        {"id":47,"period":"Period 6","ced_dates":"1865–1898","period_focus":"Industrialization and the Gilded Age","book_title":"Carnegie","author":"Peter Krass","year_aired":2002,"first_aired":"2002-11-24","length_min":60,"ced_topics":"6.6, 6.10","content_connection":"Steel industry, wealth and philanthropy","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/173040-1"},
+        {"id":48,"period":"Period 6","ced_dates":"1865–1898","period_focus":"Industrialization and the Gilded Age","book_title":"Morgan: American Financier","author":"Jean Strouse","year_aired":1999,"first_aired":"1999-05-23","length_min":60,"ced_topics":"6.6, 6.12","content_connection":"Investment banking, finance and corporate consolidation","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/122691-1"},
+        {"id":49,"period":"Period 6","ced_dates":"1865–1898","period_focus":"Industrialization and the Gilded Age","book_title":"Passage to Union: How the Railroads Transformed American Life, 1829-1929","author":"Sarah Gordon","year_aired":1997,"first_aired":"1997-03-09","length_min":60,"ced_topics":"6.2, 6.5, 6.7","content_connection":"Railroads and industrial transformation across several periods","best_use":"Bridge","archive_url":"https://booknotes.c-span.org/Watch/78480-1"},
+        {"id":50,"period":"Period 6","ced_dates":"1865–1898","period_focus":"Industrialization and the Gilded Age","book_title":"The Reckless Decade: America in the 1890s","author":"H. W. Brands","year_aired":1996,"first_aired":"1996-02-25","length_min":60,"ced_topics":"6.7, 6.12, 6.13","content_connection":"Pullman strike, economic upheaval and politics of the 1890s","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/69707-1"},
+        {"id":51,"period":"Period 6","ced_dates":"1865–1898","period_focus":"Industrialization and the Gilded Age","book_title":"The Devil in the White City: Murder, Magic, and Madness at the Fair That Changed America","author":"Erik Larson","year_aired":2003,"first_aired":"2003-09-14","length_min":60,"ced_topics":"6.5, 6.10","content_connection":"World's Columbian Exposition and urban modernization","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/178161-1"},
+        {"id":52,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"In Our Image: America's Empire in the Philippines","author":"Stanley Karnow","year_aired":1989,"first_aired":"1989-05-28","length_min":60,"ced_topics":"7.2, 7.3","content_connection":"American imperialism in the Philippines","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/7773-1"},
+        {"id":53,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"First Great Triumph: How Five Americans Made Their Country a World Power","author":"Warren Zimmermann","year_aired":2003,"first_aired":"2003-01-19","length_min":60,"ced_topics":"7.2, 7.3","content_connection":"Rise of U.S. global power and imperial policy","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/174516-1"},
+        {"id":54,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"Theodore Roosevelt: A Life","author":"Nathan Miller","year_aired":1993,"first_aired":"1993-02-14","length_min":60,"ced_topics":"7.4","content_connection":"Roosevelt, Square Deal and Progressive reform","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/37981-1"},
+        {"id":55,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"1912: Wilson, Roosevelt, Taft & Debs—The Election That Changed the Country","author":"James Chace","year_aired":2004,"first_aired":"2004-08-29","length_min":60,"ced_topics":"7.4","content_connection":"Election of 1912 and competing Progressive platforms","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/183270-1"},
+        {"id":56,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"Triangle: The Fire That Changed America","author":"David von Drehle","year_aired":2003,"first_aired":"2003-10-05","length_min":60,"ced_topics":"7.4","content_connection":"Labor conditions, Triangle fire and workplace reform","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/177888-1"},
+        {"id":57,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"Woodrow Wilson: A Biography","author":"August Heckscher","year_aired":1992,"first_aired":"1992-01-12","length_min":60,"ced_topics":"7.4, 7.5","content_connection":"Wilson's domestic reforms and international leadership","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/23740-1"},
+        {"id":58,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"Lusitania: An Epic Tragedy","author":"Diana Preston","year_aired":2002,"first_aired":"2002-06-23","length_min":60,"ced_topics":"7.5","content_connection":"Lusitania and U.S. neutrality in World War I","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/170043-1"},
+        {"id":59,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"Paris 1919: Six Months That Changed the World","author":"Margaret MacMillan","year_aired":2002,"first_aired":"2002-12-29","length_min":60,"ced_topics":"7.5","content_connection":"Treaty of Versailles and Wilsonian diplomacy","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/174388-1"},
+        {"id":60,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"Summer for the Gods: The Scopes Trial and America's Continuing Debate over Science and Religion","author":"Edward J. Larson","year_aired":1998,"first_aired":"1998-06-28","length_min":60,"ced_topics":"7.8","content_connection":"Scopes Trial, modernism and religious traditionalism","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/105855-1"},
+        {"id":61,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"Remember Me to Harlem: The Letters of Langston Hughes and Carl Van Vechten, 1925–1964","author":"Emily Bernard (ed.)","year_aired":2001,"first_aired":"2001-04-22","length_min":60,"ced_topics":"7.8","content_connection":"Harlem Renaissance and cultural expression","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/163850-1"},
+        {"id":62,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"Coolidge: An American Enigma","author":"Robert Sobel","year_aired":1998,"first_aired":"1998-08-30","length_min":60,"ced_topics":"7.8","content_connection":"Coolidge-era business and Republican politics","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/110049-1"},
+        {"id":63,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"Freedom from Fear: The American People in Depression and War, 1929–1945","author":"David M. Kennedy","year_aired":1999,"first_aired":"1999-06-20","length_min":60,"ced_topics":"7.9, 7.10, 7.12","content_connection":"Depression, New Deal and World War II","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/124794-1"},
+        {"id":64,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"Radio Priest: Charles Coughlin, the Father of Hate Radio","author":"Donald Warren","year_aired":1996,"first_aired":"1996-09-08","length_min":60,"ced_topics":"7.10","content_connection":"Radio, populist criticism and New Deal politics","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/73853-1"},
+        {"id":65,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"No Ordinary Time: Franklin and Eleanor Roosevelt: The Home Front in World War II","author":"Doris Kearns Goodwin","year_aired":1995,"first_aired":"1995-01-01","length_min":60,"ced_topics":"7.12","content_connection":"Wartime home front, FDR and Eleanor Roosevelt","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/61121-1"},
+        {"id":66,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"The Greatest Generation","author":"Tom Brokaw","year_aired":1999,"first_aired":"1999-03-07","length_min":60,"ced_topics":"7.12, 7.13","content_connection":"Depression-era generation's experience of WWII","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/121264-1"},
+        {"id":67,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"D-Day: June 6, 1944—The Climactic Battle of World War II","author":"Stephen E. Ambrose","year_aired":1994,"first_aired":"1994-06-05","length_min":60,"ced_topics":"7.13","content_connection":"D-Day and Allied strategy in Europe","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/57267-1"},
+        {"id":68,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"Franklin & Winston: An Intimate Portrait of an Epic Friendship","author":"Jon Meacham","year_aired":2004,"first_aired":"2004-02-15","length_min":60,"ced_topics":"7.11, 7.14","content_connection":"Roosevelt-Churchill relationship and Allied diplomacy","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/179761-1"},
+        {"id":69,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"American Road","author":"Pete Davies","year_aired":2002,"first_aired":"2002-09-29","length_min":60,"ced_topics":"7.8, 8.4","content_connection":"1919 transcontinental motor convoy; automobile travel and roots of the interstates","best_use":"Bridge","archive_url":"https://booknotes.c-span.org/Watch/171603-1"},
+        {"id":70,"period":"Period 7","ced_dates":"1890–1945","period_focus":"Imperialism, Progressivism and world wars","book_title":"Empire Statesman: The Rise & Redemption of Al Smith","author":"Robert A. Slayton","year_aired":2001,"first_aired":"2001-05-13","length_min":60,"ced_topics":"7.4, 7.8","content_connection":"Progressive labor reform, immigration and religion in the 1928 election","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/164139-1"},
+        {"id":71,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"Truman","author":"David McCullough","year_aired":1992,"first_aired":"1992-07-19","length_min":60,"ced_topics":"8.2, 8.6","content_connection":"Truman's presidency, containment and civil rights","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/27217-1"},
+        {"id":72,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"The Crisis Years: Kennedy and Khrushchev, 1960–1963","author":"Michael Beschloss","year_aired":1991,"first_aired":"1991-07-14","length_min":60,"ced_topics":"8.2","content_connection":"Kennedy–Khrushchev rivalry and Cuban Missile Crisis","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/19109-1"},
+        {"id":73,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"Joseph McCarthy: Reexamining the Life and Legacy of America's Most Hated Senator","author":"Arthur Herman","year_aired":2000,"first_aired":"2000-02-06","length_min":60,"ced_topics":"8.3","content_connection":"McCarthyism and the domestic Red Scare","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/154513-1"},
+        {"id":74,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"The Fifties","author":"David Halberstam","year_aired":1993,"first_aired":"1993-07-11","length_min":60,"ced_topics":"8.4, 8.5","content_connection":"Postwar prosperity, conformity and popular culture","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/46582-1"},
+        {"id":75,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"Thurgood Marshall: American Revolutionary","author":"Juan Williams","year_aired":1998,"first_aired":"1998-10-11","length_min":60,"ced_topics":"8.6, 8.10","content_connection":"Thurgood Marshall, litigation and civil rights","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/111331-1"},
+        {"id":76,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"Warriors Don't Cry: A Searing Memoir of the Battle to Integrate Little Rock's Central High","author":"Melba Pattillo Beals","year_aired":1994,"first_aired":"1994-11-27","length_min":60,"ced_topics":"8.6","content_connection":"Little Rock Nine and school desegregation","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/61780-1"},
+        {"id":77,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"The Promised Land: The Great Black Migration and How it Changed America","author":"Nicholas Lemann","year_aired":1991,"first_aired":"1991-05-05","length_min":60,"ced_topics":"8.4, 8.6","content_connection":"Great Migration, race and urban change","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/17829-1"},
+        {"id":78,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"All Deliberate Speed: Reflections on the First Half-Century of Brown v. Board of Education","author":"Charles J. Ogletree, Jr.","year_aired":2004,"first_aired":"2004-05-09","length_min":60,"ced_topics":"8.6, 8.10","content_connection":"Brown v. Board and the struggle for school integration","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/181736-1"},
+        {"id":79,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"Pillar of Fire: America in the King Years 1963-65","author":"Taylor Branch","year_aired":1998,"first_aired":"1998-04-12","length_min":60,"ced_topics":"8.10","content_connection":"King-era activism and the struggle for civil rights","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/100454-1"},
+        {"id":80,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"Walking With the Wind: A Memoir of the Movement","author":"John Lewis with Michael D'Orso","year_aired":1998,"first_aired":"1998-07-12","length_min":60,"ced_topics":"8.10","content_connection":"John Lewis, SNCC, nonviolent protest and voting rights","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/107917-1"},
+        {"id":81,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"Carry Me Home: Birmingham, Alabama, the Climactic Battle of the Civil Rights Revolution","author":"Diane McWhorter","year_aired":2001,"first_aired":"2001-05-27","length_min":60,"ced_topics":"8.10","content_connection":"Birmingham campaign and civil rights organizing","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/163715-1"},
+        {"id":82,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"This Little Light of Mine: The Life of Fannie Lou Hamer","author":"Kay Mills","year_aired":1993,"first_aired":"1993-02-28","length_min":60,"ced_topics":"8.10","content_connection":"Fannie Lou Hamer and voting rights activism","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/38281-1"},
+        {"id":83,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"The Shadow of the Panther: Huey Newton and the Price of Black Power in America","author":"Hugh Pearson","year_aired":1994,"first_aired":"1994-08-21","length_min":60,"ced_topics":"8.11","content_connection":"Black Power and Black Panther Party","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/59241-1"},
+        {"id":84,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"Once Upon a Distant War: Young War Correspondents and the Early Vietnam Battles","author":"William Prochnau","year_aired":1996,"first_aired":"1996-01-14","length_min":60,"ced_topics":"8.8","content_connection":"Early Vietnam War and reporting","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/68823-1"},
+        {"id":85,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"Promise and Power: The Life and Times of Robert McNamara","author":"Deborah Shapley","year_aired":1993,"first_aired":"1993-03-21","length_min":60,"ced_topics":"8.8","content_connection":"McNamara and Vietnam-era decision-making","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/38911-1"},
+        {"id":86,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"Inside: A Public and Private Life","author":"Joseph A. Califano, Jr.","year_aired":2004,"first_aired":"2004-05-23","length_min":60,"ced_topics":"8.9","content_connection":"Johnson administration and Great Society policymaking","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/181902-1"},
+        {"id":87,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"Stand and Be Counted: Making Music, Making History","author":"David Crosby with David Bender","year_aired":2000,"first_aired":"2000-05-28","length_min":60,"ced_topics":"8.12","content_connection":"Music, activism and 1960s counterculture","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/156704-1"},
+        {"id":88,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"One of Us: Richard Nixon and the American Dream","author":"Tom Wicker","year_aired":1991,"first_aired":"1991-04-07","length_min":60,"ced_topics":"8.14","content_connection":"Nixon's presidency and political change","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/17444-1"},
+        {"id":89,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"Personal History","author":"Katharine Graham","year_aired":1997,"first_aired":"1997-02-16","length_min":60,"ced_topics":"8.14","content_connection":"Press, Pentagon Papers and Watergate","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/78359-1"},
+        {"id":90,"period":"Period 8","ced_dates":"1945–1980","period_focus":"Cold War and modern America","book_title":"The Prize: The Epic Quest for Oil, Money & Power","author":"Daniel Yergin","year_aired":1991,"first_aired":"1991-01-27","length_min":60,"ced_topics":"8.4, 8.13, 9.3","content_connection":"Oil dependence, energy crises and Persian Gulf geopolitics","best_use":"Bridge","archive_url":"https://booknotes.c-span.org/Watch/16032-1"},
+        {"id":91,"period":"Period 9","ced_dates":"1980–Present","period_focus":"Conservatism and contemporary America","book_title":"Sleepwalking Through History: America in the Reagan Years","author":"Haynes Johnson","year_aired":1991,"first_aired":"1991-03-03","length_min":60,"ced_topics":"9.2","content_connection":"Reagan-era politics, economics and society","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/16899-1"},
+        {"id":92,"period":"Period 9","ced_dates":"1980–Present","period_focus":"Conservatism and contemporary America","book_title":"America's Right Turn: How Conservatives Used New and Alternative Media to Take Power","author":"Richard A. Viguerie and David Franke","year_aired":2004,"first_aired":"2004-09-05","length_min":60,"ced_topics":"9.2","content_connection":"Conservative organizing and alternative media","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/177423-1"},
+        {"id":93,"period":"Period 9","ced_dates":"1980–Present","period_focus":"Conservatism and contemporary America","book_title":"Reagan and Gorbachev: How the Cold War Ended","author":"Jack F. Matlock, Jr.","year_aired":2004,"first_aired":"2004-09-26","length_min":60,"ced_topics":"9.3","content_connection":"Reagan, Gorbachev and Cold War's end","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/183023-1"},
+        {"id":94,"period":"Period 9","ced_dates":"1980–Present","period_focus":"Conservatism and contemporary America","book_title":"A World Transformed","author":"George Bush and Brent Scowcroft","year_aired":1998,"first_aired":"1998-10-04","length_min":60,"ced_topics":"9.3, 9.6","content_connection":"Cold War's end and Gulf War decisions","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/112316-1"},
+        {"id":95,"period":"Period 9","ced_dates":"1980–Present","period_focus":"Conservatism and contemporary America","book_title":"The Work of Nations: Preparing Ourselves for 21st-Century Capitalism","author":"Robert Reich","year_aired":1991,"first_aired":"1991-05-26","length_min":60,"ced_topics":"9.4","content_connection":"Globalization, work and trade","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/18135-1"},
+        {"id":96,"period":"Period 9","ced_dates":"1980–Present","period_focus":"Conservatism and contemporary America","book_title":"Free Agent Nation: How America's New Independent Workers Are Transforming the Way We Live","author":"Daniel H. Pink","year_aired":2001,"first_aired":"2001-11-18","length_min":60,"ced_topics":"9.4","content_connection":"Employment change and independent work","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/165751-1"},
+        {"id":97,"period":"Period 9","ced_dates":"1980–Present","period_focus":"Conservatism and contemporary America","book_title":"Fresh Blood: The New American Immigrants","author":"Sanford J. Ungar","year_aired":1995,"first_aired":"1995-11-26","length_min":60,"ced_topics":"9.5","content_connection":"New immigrant experiences and demographic change","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/67617-1"},
+        {"id":98,"period":"Period 9","ced_dates":"1980–Present","period_focus":"Conservatism and contemporary America","book_title":"Surprise, Security, and the American Experience","author":"John Lewis Gaddis","year_aired":2004,"first_aired":"2004-05-16","length_min":60,"ced_topics":"9.6","content_connection":"Historian's comparison of U.S. security responses through 2001","best_use":"Bridge","archive_url":"https://booknotes.c-span.org/Watch/181826-1"},
+        {"id":99,"period":"Period 9","ced_dates":"1980–Present","period_focus":"Conservatism and contemporary America","book_title":"Oh, Waiter! One Order of Crow: Inside the Strangest Presidential Election Finish in American History","author":"Jeff Greenfield","year_aired":2001,"first_aired":"2001-07-22","length_min":60,"ced_topics":"9.2","content_connection":"Election of 2000 and political polarization","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/165212-1"},
+        {"id":100,"period":"Period 9","ced_dates":"1980–Present","period_focus":"Conservatism and contemporary America","book_title":"The Vital South: How Presidents Are Elected","author":"Earl Black and Merle Black","year_aired":1992,"first_aired":"1992-05-03","length_min":60,"ced_topics":"9.2, 9.5","content_connection":"Southern electoral realignment and national politics","best_use":"Core","archive_url":"https://booknotes.c-span.org/Watch/25857-1"}
+      ]
+    };
+
+    // Application State
+    let state = {
+      roleMode: 'teacher',      // 'teacher' | 'student'
+      selectedPeriod: 'All',    // 'All' | 'Period 1' ... 'Period 9'
+      selectedUse: 'All',       // 'All' | 'Core' | 'Bridge' | 'Excerpt'
+      searchQuery: '',
+      sortBy: 'chronological',
+      savedOnly: false,
+      savedIds: new Set()
+    };
+
+    // Load saved bookmarks from localStorage safely
+    function loadSavedIds() {
+      try {
+        const raw = localStorage.getItem('apush_booknotes_saved_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.savedIds = new Set(parsed);
+          }
+        }
+      } catch (e) {
+        console.warn('Unable to read localStorage bookmarks:', e);
+      }
+      updateSavedBadge();
+    }
+
+    function persistSavedIds() {
+      try {
+        localStorage.setItem('apush_booknotes_saved_v1', JSON.stringify(Array.from(state.savedIds)));
+      } catch (e) {
+        console.warn('Unable to persist localStorage bookmarks:', e);
+      }
+      updateSavedBadge();
+    }
+
+    function updateSavedBadge() {
+      document.getElementById('savedCountBadge').textContent = state.savedIds.size;
+    }
+
+    // Generate grounded pedagogical guidance & AP historical thinking skills per interview
+    function getPedagogicalInsights(item) {
+      const connLower = item.content_connection.toLowerCase();
+      let skill = 'Contextualization';
+      if (
+        item.best_use === 'Bridge' ||
+        connLower.includes('across') ||
+        connLower.includes('changing') ||
+        connLower.includes('roots') ||
+        connLower.includes('comparison') ||
+        connLower.includes('afterlife')
+      ) {
+        skill = 'Continuity & Change (CCOT)';
+      } else if (
+        connLower.includes('contrasting') ||
+        connLower.includes('competing') ||
+        connLower.includes('debate') ||
+        connLower.includes('both sides') ||
+        connLower.includes('contradiction') ||
+        connLower.includes('divided') ||
+        connLower.includes('rival') ||
+        connLower.includes('controversy')
+      ) {
+        skill = 'Comparison & Historiography';
+      } else if (
+        connLower.includes('consequence') ||
+        connLower.includes('transformed') ||
+        connLower.includes('impact') ||
+        connLower.includes('roots') ||
+        connLower.includes('causes')
+      ) {
+        skill = 'Causation';
+      }
+
+      // Concise Teacher Pacing Note
+      let teacherShort = '';
+      let teacherDetailed = '';
+      if (item.best_use === 'Excerpt') {
+        teacherShort = `10-min Bell-Ringer: Use C-SPAN transcript to isolate the specific ${item.period} segment for close reading.`;
+        teacherDetailed = `Because full-length Booknotes episodes are rare for ${item.period} (${item.ced_dates}), assign a targeted 8–12 minute video clip paired with a printed excerpt from the C-SPAN transcript. Ideal as a warm-up comparing historical interpretations on CED Topic ${item.ced_topics}.`;
+      } else if (item.best_use === 'Bridge') {
+        teacherShort = `Unit Transition / CCOT: Assign clips to trace themes across periods (${item.ced_topics}).`;
+        teacherDetailed = `Deploy this Bridge interview when transitioning between units or reviewing Continuity and Change Over Time (CCOT). Have students pull two chronological examples from the C-SPAN transcript showing how "${item.content_connection.toLowerCase()}" evolved across eras.`;
+      } else {
+        teacherShort = `Core Unit Anchor (${item.ced_topics}): Assign 15-min flipped segment or transcript excerpt for DBQ/SAQ prep.`;
+        teacherDetailed = `Use as a primary scholarly anchor during your ${item.period} unit (${item.ced_dates}). You can assign a 15–20 minute flipped-classroom listening segment or pull a 300-word passage from the C-SPAN transcript for secondary-source analysis aligned to CED Topic ${item.ced_topics}.`;
+      }
+
+      // Concise Student Study Prompt
+      let studentShort = `Skill: ${skill} • Connect ${item.author}'s argument on ${item.content_connection.toLowerCase()} to CED ${item.ced_topics}.`;
+
+      // 3 Grounded Inquiry / SAQ Prompts for Modal
+      const prompts = [
+        `<strong>Historical Argumentation (CED ${item.ced_topics}):</strong> Based on ${item.author}'s focus on <em>${item.content_connection.toLowerCase()}</em>, what central historical claim or perspective does this work bring to ${item.period} (${item.ced_dates})?`,
+        `<strong>SAQ Evidence Builder:</strong> Identify ONE specific historical event, policy, or figure connected to <em>${item.content_connection.toLowerCase()}</em> that you could use as illustrative evidence on an APUSH Short Answer or Long Essay Question.`,
+        skill === 'Continuity & Change (CCOT)'
+          ? `<strong>Continuity &amp; Change:</strong> Explain how the developments highlighted in <em>${item.book_title}</em> demonstrate either a major turning point or a long-term continuity across APUSH periods.`
+          : skill === 'Comparison & Historiography'
+          ? `<strong>Comparison &amp; Interpretation:</strong> How might different historical actors—or different historians—interpret the significance of <em>${item.content_connection.toLowerCase()}</em> differently?`
+          : `<strong>Contextualization:</strong> Describe a broader regional, national, or global development during ${item.ced_dates} that helps explain the events examined in <em>${item.book_title}</em>.`
+      ];
+
+      return {
+        skill,
+        teacherShort,
+        teacherDetailed,
+        studentShort,
+        prompts
+      };
+    }
+
+    // Build Period Navigation Pills
+    function renderPeriodTabs() {
+      const container = document.getElementById('periodTabsContainer');
+      const periodKeys = ['All', ...Object.keys(APUSH_DATA.periods)];
+
+      container.innerHTML = periodKeys.map(pKey => {
+        const count = pKey === 'All'
+          ? APUSH_DATA.interviews.length
+          : APUSH_DATA.interviews.filter(i => i.period === pKey).length;
+        const isActive = state.selectedPeriod === pKey;
+        const label = pKey === 'All'
+          ? `All Periods`
+          : `${pKey} <span class="hidden sm:inline text-[11px] opacity-80">(${APUSH_DATA.periods[pKey].ced_dates})</span>`;
+
+        const activeClasses = 'bg-crimson-900 text-white border-crimson-900 shadow-xs';
+        const inactiveClasses = 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 hover:border-slate-300';
+
+        return `
+          <button
+            type="button"
+            onclick="setPeriod('${pKey}')"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold border whitespace-nowrap transition flex items-center gap-1.5 shrink-0 ${isActive ? activeClasses : inactiveClasses}"
+          >
+            <span>${label}</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] ${isActive ? 'bg-white/20 text-white' : 'bg-slate-200 text-slate-700'}">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // Update Role Toggle UI
+    function setRoleMode(mode) {
+      state.roleMode = mode;
+      const btnTeacher = document.getElementById('btnModeTeacher');
+      const btnStudent = document.getElementById('btnModeStudent');
+
+      if (mode === 'teacher') {
+        btnTeacher.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 bg-navy-900 text-white shadow-sm';
+        btnStudent.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900';
+      } else {
+        btnStudent.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 bg-crimson-900 text-white shadow-sm';
+        btnTeacher.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-2 text-slate-600 hover:text-slate-900';
+      }
+
+      renderApp();
+    }
+
+    function setPeriod(period) {
+      state.selectedPeriod = period;
+      renderPeriodTabs();
+      renderApp();
+    }
+
+    function setBestUse(useType) {
+      state.selectedUse = useType;
+      document.querySelectorAll('.use-chip').forEach(btn => {
+        const type = btn.getAttribute('data-use');
+        if (type === useType) {
+          if (type === 'All') btn.className = 'use-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-navy-900 text-white border-navy-900';
+          if (type === 'Core') btn.className = 'use-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-emerald-700 text-white border-emerald-700';
+          if (type === 'Bridge') btn.className = 'use-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-amber-600 text-white border-amber-600';
+          if (type === 'Excerpt') btn.className = 'use-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-rose-700 text-white border-rose-700';
+        } else {
+          if (type === 'All') btn.className = 'use-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+          if (type === 'Core') btn.className = 'use-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100';
+          if (type === 'Bridge') btn.className = 'use-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100';
+          if (type === 'Excerpt') btn.className = 'use-chip px-3 py-1.5 rounded-lg text-xs font-semibold border transition bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100';
+        }
+      });
+      renderApp();
+    }
+
+    function toggleSavedOnly() {
+      state.savedOnly = !state.savedOnly;
+      const btn = document.getElementById('btnSavedOnly');
+      const icon = document.getElementById('iconSavedOnly');
+      if (state.savedOnly) {
+        btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-amber-400 bg-amber-50 text-amber-900 transition flex items-center gap-2';
+        icon.setAttribute('fill', 'currentColor');
+        icon.classList.remove('text-slate-400');
+        icon.classList.add('text-amber-500');
+      } else {
+        btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition flex items-center gap-2';
+        icon.setAttribute('fill', 'none');
+        icon.classList.remove('text-amber-500');
+        icon.classList.add('text-slate-400');
+      }
+      renderApp();
+    }
+
+    function handleFilterChange() {
+      const searchEl = document.getElementById('searchInput');
+      state.searchQuery = searchEl.value.trim();
+      state.sortBy = document.getElementById('sortSelect').value;
+
+      const clearBtn = document.getElementById('btnClearSearch');
+      if (state.searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+
+      renderApp();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      handleFilterChange();
+    }
+
+    function resetAllFilters() {
+      state.selectedPeriod = 'All';
+      state.selectedUse = 'All';
+      state.searchQuery = '';
+      state.sortBy = 'chronological';
+      state.savedOnly = false;
+
+      document.getElementById('searchInput').value = '';
+      document.getElementById('btnClearSearch').classList.add('hidden');
+      document.getElementById('sortSelect').value = 'chronological';
+
+      // Reset saved button UI
+      const btn = document.getElementById('btnSavedOnly');
+      const icon = document.getElementById('iconSavedOnly');
+      btn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 transition flex items-center gap-2';
+      icon.setAttribute('fill', 'none');
+      icon.classList.remove('text-amber-500');
+      icon.classList.add('text-slate-400');
+
+      setBestUse('All');
+      renderPeriodTabs();
+      renderApp();
+    }
+
+    function toggleBookmark(id, event) {
+      if (event) event.stopPropagation();
+      if (state.savedIds.has(id)) {
+        state.savedIds.delete(id);
+        showToast('Removed from Saved List');
+      } else {
+        state.savedIds.add(id);
+        showToast('Added to Saved List');
+      }
+      persistSavedIds();
+      renderApp();
+    }
+
+    // Filter & Sort Logic
+    function getFilteredInterviews() {
+      const q = state.searchQuery.toLowerCase();
+
+      let list = APUSH_DATA.interviews.filter(item => {
+        if (state.selectedPeriod !== 'All' && item.period !== state.selectedPeriod) {
+          return false;
+        }
+        if (state.selectedUse !== 'All' && item.best_use !== state.selectedUse) {
+          return false;
+        }
+        if (state.savedOnly && !state.savedIds.has(item.id)) {
+          return false;
+        }
+        if (q) {
+          const haystack = `${item.book_title} ${item.author} ${item.ced_topics} ${item.content_connection} ${item.period} ${item.year_aired}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        switch (state.sortBy) {
+          case 'air_asc':
+            return a.first_aired.localeCompare(b.first_aired);
+          case 'air_desc':
+            return b.first_aired.localeCompare(a.first_aired);
+          case 'author_asc':
+            return a.author.localeCompare(b.author);
+          case 'title_asc':
+            return a.book_title.localeCompare(b.book_title);
+          case 'chronological':
+          default:
+            return a.id - b.id;
+        }
+      });
+
+      return list;
+    }
+
+    // Badge Styling Helper
+    function getUseBadgeClasses(bestUse) {
+      if (bestUse === 'Core') {
+        return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+      }
+      if (bestUse === 'Bridge') {
+        return 'bg-amber-50 text-amber-800 border-amber-200';
+      }
+      return 'bg-rose-50 text-rose-800 border-rose-200';
+    }
+
+    // Main Render Function
+    function renderApp() {
+      const filtered = getFilteredInterviews();
+      document.getElementById('visibleCount').textContent = filtered.length;
+
+      // Update Period Overview Banner
+      const banner = document.getElementById('periodBanner');
+      if (state.selectedPeriod !== 'All' && APUSH_DATA.periods[state.selectedPeriod]) {
+        const pInfo = APUSH_DATA.periods[state.selectedPeriod];
+        banner.classList.remove('hidden');
+        document.getElementById('bannerPeriodTitle').textContent = state.selectedPeriod;
+        document.getElementById('bannerPeriodDates').textContent = pInfo.ced_dates;
+        document.getElementById('bannerPeriodFocus').textContent = `Primary Focus: ${pInfo.focus}`;
+        document.getElementById('bannerPeriodNotes').textContent = pInfo.teaching_notes;
+
+        const roleCallout = document.getElementById('bannerRoleCallout');
+        if (state.roleMode === 'teacher') {
+          roleCallout.innerHTML = `<strong class="text-navy-900 block mb-1">Teacher Pacing Tip:</strong> Pair full <em>Core</em> episodes with flipped-classroom prep, or extract 300-word segments from C-SPAN transcripts for quick DBQ warm-ups.`;
+        } else {
+          roleCallout.innerHTML = `<strong class="text-crimson-900 block mb-1">Student Exam Strategy:</strong> Use this period's interviews to collect specific historical examples for SAQs/LEQs and practice linking events to CED themes.`;
+        }
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      // Render Cards or Empty State
+      const grid = document.getElementById('cardsGrid');
+      const empty = document.getElementById('emptyState');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const isSaved = state.savedIds.has(item.id);
+        const insights = getPedagogicalInsights(item);
+        const useClasses = getUseBadgeClasses(item.best_use);
+
+        // Split CED topics into individual pills
+        const topicPills = item.ced_topics.split(',').map(t => t.trim()).map(topic =>
+          `<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">CED ${topic}</span>`
+        ).join('');
+
+        const rolePanel = state.roleMode === 'teacher'
+          ? `
+            <div class="mt-3.5 bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-3 text-xs text-emerald-950 leading-relaxed">
+              <span class="font-bold text-emerald-900 uppercase tracking-wider text-[10px] block mb-0.5">Teacher Pacing</span>
+              ${insights.teacherShort}
+            </div>
+          `
+          : `
+            <div class="mt-3.5 bg-amber-50/70 border border-amber-200/80 rounded-xl p-3 text-xs text-amber-950 leading-relaxed">
+              <span class="font-bold text-amber-900 uppercase tracking-wider text-[10px] block mb-0.5">Student Review • ${insights.skill}</span>
+              ${insights.studentShort}
+            </div>
+          `;
+
+        return `
+          <article
+            onclick="openModal(${item.id})"
+            class="bg-white border border-slate-200 hover:border-crimson-900/40 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group"
+          >
+            <div>
+              <!-- Top Badges Row -->
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-navy-900 text-white">
+                    ${item.period}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold border ${useClasses}">
+                    ${item.best_use}
+                  </span>
+                  ${topicPills}
+                </div>
+
+                <!-- Bookmark Button -->
+                <button
+                  type="button"
+                  onclick="toggleBookmark(${item.id}, event)"
+                  title="${isSaved ? 'Remove from Saved List' : 'Save to Study/Syllabus List'}"
+                  aria-label="${isSaved ? 'Remove from Saved List' : 'Save to Study/Syllabus List'}"
+                  class="p-1.5 rounded-lg border transition shrink-0 ${isSaved ? 'bg-amber-50 border-amber-300 text-amber-500' : 'bg-white border-slate-200 text-slate-400 hover:text-slate-700 hover:border-slate-300'}"
+                >
+                  <svg class="w-4 h-4" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Book Title & Author -->
+              <h2 class="font-serif text-base font-bold text-slate-900 group-hover:text-crimson-900 transition leading-snug">
+                ${item.book_title}
+              </h2>
+              <p class="mt-1 text-xs font-medium text-slate-600">
+                By ${item.author}
+              </p>
+
+              <!-- Air Date & Length Meta -->
+              <div class="mt-2.5 flex items-center gap-3 text-[11px] text-slate-500">
+                <span class="inline-flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  Aired ${item.first_aired} (${item.year_aired})
+                </span>
+                <span>•</span>
+                <span>~${item.length_min} min</span>
+              </div>
+
+              <!-- Content Connection Summary -->
+              <p class="mt-3 text-sm text-slate-700 leading-relaxed">
+                ${item.content_connection}
+              </p>
+
+              <!-- Role-Specific Guidance -->
+              ${rolePanel}
+            </div>
+
+            <!-- Card Footer Actions -->
+            <div class="mt-4 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onclick="openModal(${item.id}); event.stopPropagation();"
+                class="text-xs font-semibold text-slate-600 hover:text-navy-900 underline decoration-slate-300 underline-offset-4 transition"
+              >
+                Inquiry Prompts &amp; Details
+              </button>
+
+              <a
+                href="${item.archive_url}"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="event.stopPropagation()"
+                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-crimson-900 hover:bg-crimson-800 text-white text-xs font-semibold transition shadow-2xs"
+              >
+                <span>Watch / Transcript</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Modal Controls
+    let activeModalId = null;
+
+    function openModal(id) {
+      const item = APUSH_DATA.interviews.find(i => i.id === id);
+      if (!item) return;
+
+      activeModalId = id;
+      const insights = getPedagogicalInsights(item);
+      const useClasses = getUseBadgeClasses(item.best_use);
+
+      document.getElementById('modalBadges').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-crimson-900 text-white border border-rose-700/60">${item.period} (${item.ced_dates})</span>
+        <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold border ${useClasses}">${item.best_use}</span>
+      `;
+      document.getElementById('modalTitle').textContent = item.book_title;
+      document.getElementById('modalAuthor').textContent = `Author / Guest: ${item.author}`;
+      document.getElementById('modalPeriod').textContent = `${item.period} (${item.ced_dates})`;
+      document.getElementById('modalCedTopics').textContent = `Topic ${item.ced_topics}`;
+      document.getElementById('modalFirstAired').textContent = item.first_aired;
+      document.getElementById('modalLength').textContent = `~${item.length_min} minutes`;
+      document.getElementById('modalConnection').textContent = item.content_connection;
+      document.getElementById('modalTeacherTip').textContent = insights.teacherDetailed;
+      document.getElementById('modalSkillTag').textContent = insights.skill;
+      document.getElementById('modalPromptsList').innerHTML = insights.prompts.map(p => `<li>${p}</li>`).join('');
+      document.getElementById('modalCspanLink').href = item.archive_url;
+
+      updateModalBookmarkBtn();
+
+      document.getElementById('modalCopyBtn').onclick = () => {
+        const citation = `[${item.period} | CED ${item.ced_topics} | ${item.best_use}] "${item.book_title}" — ${item.author} (C-SPAN Booknotes, aired ${item.first_aired}). Connection: ${item.content_connection}. Watch/Transcript: ${item.archive_url}`;
+        copyTextToClipboard(citation, 'Citation & C-SPAN link copied!');
+      };
+
+      document.getElementById('detailModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function updateModalBookmarkBtn() {
+      if (activeModalId === null) return;
+      const isSaved = state.savedIds.has(activeModalId);
+      const btn = document.getElementById('modalBookmarkBtn');
+      btn.innerHTML = `
+        <svg class="w-4 h-4 ${isSaved ? 'text-amber-500' : 'text-slate-500'}" fill="${isSaved ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+        </svg>
+        <span>${isSaved ? 'Saved in List' : 'Save to List'}</span>
+      `;
+      btn.onclick = () => {
+        toggleBookmark(activeModalId);
+        updateModalBookmarkBtn();
+      };
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+      document.body.style.overflow = '';
+      activeModalId = null;
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && activeModalId !== null) {
+        closeModal();
+      }
+    });
+
+    // Export Saved Study / Syllabus List to Clipboard
+    function copySavedStudyList() {
+      const targetList = state.savedIds.size > 0
+        ? APUSH_DATA.interviews.filter(i => state.savedIds.has(i.id))
+        : getFilteredInterviews();
+
+      if (targetList.length === 0) {
+        showToast('No interviews available to copy.');
+        return;
+      }
+
+      const headerTitle = state.savedIds.size > 0
+        ? `APUSH BOOKNOTES SAVED STUDY / SYLLABUS LIST (${targetList.length} Interviews)`
+        : `APUSH BOOKNOTES FILTERED LIST (${targetList.length} Interviews)`;
+
+      const lines = [
+        headerTitle,
+        'American History Road Scholars — apushrx.com | X: @apushrx | YouTube: @apushrx | Substack: @apushrx',
+        'Note: CED topic assignments are educator recommendations, not official College Board endorsements.',
+        '--------------------------------------------------------------------------------',
+        ...targetList.map((item, idx) =>
+          `${idx + 1}. [${item.period} | CED ${item.ced_topics} | ${item.best_use}] ${item.book_title} — ${item.author} (Aired ${item.first_aired})\n   Focus: ${item.content_connection}\n   C-SPAN Video & Transcript: ${item.archive_url}`
+        )
+      ];
+
+      const label = state.savedIds.size > 0
+        ? `Copied ${targetList.length} saved item(s) to clipboard!`
+        : `Copied ${targetList.length} filtered item(s) to clipboard!`;
+
+      copyTextToClipboard(lines.join('\n\n'), label);
+    }
+
+    // Reliable iFrame-compatible clipboard copy using document.execCommand('copy')
+    function copyTextToClipboard(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      textarea.style.top = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) {
+          showToast(successMsg);
+        } else {
+          showToast('Unable to copy automatically.');
+        }
+      } catch (err) {
+        console.error('Copy failed:', err);
+        showToast('Unable to copy automatically.');
+      }
+
+      document.body.removeChild(textarea);
+    }
+
+    // Toast notification helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-16', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-16', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2800);
+    }
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSavedIds();
+      renderPeriodTabs();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
